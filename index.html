@@ -310,13 +310,15 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 <meta property="og:description" content="Antalya Muratpaşa'da araç içi ambiyans, multimedya, ses sistemleri, elektrikli basamak ve bagaj çözümleri. 0533 251 22 45">
 <meta property="og:url" content="https://rssoundantalya.com.tr/">
 <meta name="twitter:card" content="summary_large_image">
-<script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "zfgfpm1ja8");
-</script>
+<style id="rs-cookie-style">
+#rs-cookie-banner{position:fixed;z-index:99999;left:18px;bottom:18px;width:min(390px,calc(100vw - 36px));padding:18px;background:#151516;color:#f5f5f5;border:1px solid #444;border-top:3px solid #e10600;border-radius:10px;box-shadow:0 12px 40px #0009;font:14px/1.55 Arial,sans-serif}
+#rs-cookie-banner[hidden]{display:none}#rs-cookie-banner strong{display:block;font-size:16px;margin-bottom:7px;color:#fff}
+#rs-cookie-banner p{margin:0 0 13px;color:#d0d0d0;font-size:13px}
+.rs-cookie-actions{display:flex;gap:8px;flex-wrap:wrap}.rs-cookie-actions button,#rs-cookie-manage{cursor:pointer;font:600 13px Arial,sans-serif;border-radius:6px;padding:10px 12px}
+#rs-cookie-accept{background:#e10600;color:#fff;border:1px solid #e10600}.rs-cookie-reject{background:transparent;color:#fff;border:1px solid #777}
+#rs-cookie-manage{position:fixed;z-index:99998;left:18px;bottom:18px;background:#151516;color:#eee;border:1px solid #555;box-shadow:0 4px 18px #0007;padding:8px 11px;font-size:12px}
+@media(max-width:520px){#rs-cookie-banner{left:10px;bottom:10px;width:calc(100vw - 20px);padding:15px}#rs-cookie-manage{left:10px;bottom:10px}}
+</style>
 </head>
 <body>
 
@@ -704,3 +706,30 @@ ids.forEach(function(id){var sec=document.getElementById(id);if(sec)io.observe(s
 
 <script>(()=>{const t=document.getElementById('blog-track');if(!t)return;const step=()=>{const c=t.querySelector('article');return c?c.getBoundingClientRect().width+18:300};document.getElementById('blog-prev')?.addEventListener('click',()=>t.scrollBy({left:-step(),behavior:'smooth'}));document.getElementById('blog-next')?.addEventListener('click',()=>t.scrollBy({left:step(),behavior:'smooth'}));})();</script></body>
 </html>
+<div id="rs-cookie-banner" role="dialog" aria-live="polite" aria-label="Çerez tercihleri" hidden>
+<strong>Gizliliğiniz bizim için önemli</strong>
+<p>RS Sound web sitesini geliştirmek için Microsoft Clarity aracılığıyla anonimleştirilmiş kullanım ve etkileşim istatistikleri toplamak istiyoruz. Analitik çerezler yalnızca izin verirseniz etkinleştirilir. Tercihinizi daha sonra değiştirebilirsiniz.</p>
+<div class="rs-cookie-actions"><button id="rs-cookie-accept" type="button">Kabul et</button><button id="rs-cookie-reject" class="rs-cookie-reject" type="button">Reddet</button></div>
+</div><button id="rs-cookie-manage" type="button" hidden>Çerez tercihleri</button>
+<script>
+(function(){
+  var KEY='rs_sound_analytics_consent_v1', ID='zfgfpm1ja8';
+  var banner=document.getElementById('rs-cookie-banner'), manage=document.getElementById('rs-cookie-manage');
+  if(!banner||!manage)return;
+  function loadClarity(){
+    if(window.__rsClarityLoaded)return;window.__rsClarityLoaded=true;
+    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,'clarity','script',ID);
+  }
+  function read(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function save(value){try{localStorage.setItem(KEY,value)}catch(e){}}
+  function close(){banner.hidden=true;manage.hidden=false}
+  function open(){banner.hidden=false;manage.hidden=true}
+  var choice=read();
+  if(choice==='accepted'){loadClarity();manage.hidden=false}
+  else if(choice==='rejected'){manage.hidden=false}
+  else{open()}
+  document.getElementById('rs-cookie-accept').addEventListener('click',function(){save('accepted');loadClarity();close()});
+  document.getElementById('rs-cookie-reject').addEventListener('click',function(){save('rejected');close()});
+  manage.addEventListener('click',open);
+})();
+</script>
