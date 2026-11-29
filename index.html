@@ -311,13 +311,14 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 <meta property="og:url" content="https://rssoundantalya.com.tr/">
 <meta name="twitter:card" content="summary_large_image">
 <style id="rs-cookie-style">
-#rs-cookie-banner{position:fixed;z-index:99999;left:18px;bottom:18px;width:min(390px,calc(100vw - 36px));padding:18px;background:#151516;color:#f5f5f5;border:1px solid #444;border-top:3px solid #e10600;border-radius:10px;box-shadow:0 12px 40px #0009;font:14px/1.55 Arial,sans-serif}
-#rs-cookie-banner[hidden]{display:none}#rs-cookie-banner strong{display:block;font-size:16px;margin-bottom:7px;color:#fff}
-#rs-cookie-banner p{margin:0 0 13px;color:#d0d0d0;font-size:13px}
-.rs-cookie-actions{display:flex;gap:8px;flex-wrap:wrap}.rs-cookie-actions button,#rs-cookie-manage{cursor:pointer;font:600 13px Arial,sans-serif;border-radius:6px;padding:10px 12px}
-#rs-cookie-accept{background:#e10600;color:#fff;border:1px solid #e10600}.rs-cookie-reject{background:transparent;color:#fff;border:1px solid #777}
-#rs-cookie-manage{position:fixed;z-index:99998;left:18px;bottom:18px;background:#151516;color:#eee;border:1px solid #555;box-shadow:0 4px 18px #0007;padding:8px 11px;font-size:12px}
-@media(max-width:520px){#rs-cookie-banner{left:10px;bottom:10px;width:calc(100vw - 20px);padding:15px}#rs-cookie-manage{left:10px;bottom:10px}}
+#rs-cookie-banner{position:fixed;z-index:99999;left:16px;bottom:16px;width:min(350px,calc(100vw - 32px));padding:13px 14px;background:#151516;color:#f5f5f5;border:1px solid #38383b;border-top:2px solid #e10600;border-radius:8px;box-shadow:0 8px 28px #0009;font:12px/1.45 Arial,sans-serif}
+#rs-cookie-banner[hidden]{display:none}#rs-cookie-banner strong{display:block;font-size:13px;margin-bottom:5px;color:#fff}
+#rs-cookie-banner p{margin:0 0 9px;color:#c9c9cd;font-size:11.5px;line-height:1.45}
+#rs-cookie-banner .rs-cookie-policy{display:inline-block;margin:0 0 9px;color:#aaa;font-size:10.5px;text-decoration:underline;text-underline-offset:2px}
+.rs-cookie-actions{display:flex;gap:7px}.rs-cookie-actions button,#rs-cookie-manage{cursor:pointer;font:600 11px Arial,sans-serif;border-radius:5px;padding:7px 10px}
+#rs-cookie-accept{background:#e10600;color:#fff;border:1px solid #e10600}.rs-cookie-reject{background:transparent;color:#fff;border:1px solid #666}
+#rs-cookie-manage{position:fixed;z-index:99998;left:16px;bottom:16px;background:#151516;color:#eee;border:1px solid #555;box-shadow:0 4px 18px #0007;padding:7px 9px;font-size:10.5px}
+@media(max-width:520px){#rs-cookie-banner{left:10px;bottom:10px;width:min(340px,calc(100vw - 20px));padding:11px 12px}#rs-cookie-banner strong{font-size:12px}#rs-cookie-banner p{font-size:10.5px;line-height:1.4;margin-bottom:7px}#rs-cookie-banner .rs-cookie-policy{font-size:10px;margin-bottom:7px}.rs-cookie-actions button{padding:6px 9px;font-size:10.5px}#rs-cookie-manage{left:10px;bottom:10px}}
 </style>
 <style>.rs-legal-links{display:flex;flex-wrap:wrap;gap:.55rem 1.1rem;margin-top:1rem;padding-top:.85rem;border-top:1px solid rgba(255,255,255,.1)}.rs-legal-links a{font-size:.78rem;color:#aaa;text-decoration:underline;text-underline-offset:3px}.rs-legal-links a:hover{color:#fff}</style></head>
 <body>
@@ -707,8 +708,9 @@ ids.forEach(function(id){var sec=document.getElementById(id);if(sec)io.observe(s
 <script>(()=>{const t=document.getElementById('blog-track');if(!t)return;const step=()=>{const c=t.querySelector('article');return c?c.getBoundingClientRect().width+18:300};document.getElementById('blog-prev')?.addEventListener('click',()=>t.scrollBy({left:-step(),behavior:'smooth'}));document.getElementById('blog-next')?.addEventListener('click',()=>t.scrollBy({left:step(),behavior:'smooth'}));})();</script></body>
 </html>
 <div id="rs-cookie-banner" role="dialog" aria-live="polite" aria-label="Çerez tercihleri" hidden>
-<strong>Gizliliğiniz bizim için önemli</strong>
-<p>RS Sound web sitesini geliştirmek için Microsoft Clarity aracılığıyla anonimleştirilmiş kullanım ve etkileşim istatistikleri toplamak istiyoruz. Analitik çerezler yalnızca izin verirseniz etkinleştirilir. Tercihinizi daha sonra değiştirebilirsiniz.</p>
+<strong>Çerez tercihleri</strong>
+<p>Çerezleri site işlevlerini sürdürmek, tercihlerinizi hatırlamak ve Microsoft Clarity ile trafiğimizi analiz etmek için kullanıyoruz. Analitik ölçümleme yalnızca izin vermeniz hâlinde etkinleşir.</p>
+<a class="rs-cookie-policy" href="/cerez-politikasi/">Çerez Politikası</a>
 <div class="rs-cookie-actions"><button id="rs-cookie-accept" type="button">Kabul et</button><button id="rs-cookie-reject" class="rs-cookie-reject" type="button">Reddet</button></div>
 </div><button id="rs-cookie-manage" type="button" hidden>Çerez tercihleri</button>
 <script>
