@@ -306,7 +306,81 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .blog-read{margin-top:auto;color:var(--red-hi);font-size:.88rem;font-weight:700;text-decoration:none}
 @media(max-width:760px){.blog-head{align-items:flex-start}.posts.blog-track article{flex-basis:min(82vw,320px);min-width:0}}
 
-.blog-card .pic{display:block;aspect-ratio:16/9;background-color:#202124;background-image:var(--p);background-size:cover;background-repeat:no-repeat;background-position:center}.posts.blog-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 18px;margin:2rem 0 3rem;scrollbar-width:thin}.posts.blog-track article{flex:0 0 calc((100% - 72px)/5);min-width:230px;scroll-snap-align:start;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel);gap:12px}.blog-card h3{font-size:1.05rem;line-height:1.35}.blog-card h3 a{color:var(--text);text-decoration:none}.blog-card p{font-size:.9rem;line-height:1.6;color:var(--muted)}.blog-read{margin-top:auto;color:var(--red-hi);font-size:.88rem;font-weight:700;text-decoration:none}@media(max-width:760px){.posts.blog-track article{flex-basis:min(82vw,320px);min-width:0}}\n</style>
+.blog-card .pic{display:block;aspect-ratio:16/9;background-color:#202124;background-image:var(--p);background-size:cover;background-repeat:no-repeat;background-position:center}.posts.blog-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 18px;margin:2rem 0 3rem;scrollbar-width:thin}.posts.blog-track article{flex:0 0 calc((100% - 72px)/5);min-width:230px;scroll-snap-align:start;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel);gap:12px}.blog-card h3{font-size:1.05rem;line-height:1.35}.blog-card h3 a{color:var(--text);text-decoration:none}.blog-card p{font-size:.9rem;line-height:1.6;color:var(--muted)}.blog-read{margin-top:auto;color:var(--red-hi);font-size:.88rem;font-weight:700;text-decoration:none}@media(max-width:760px){.posts.blog-track article{flex-basis:min(82vw,320px);min-width:0}}\n
+/* RS Sound scroll-driven cinematic experience */
+.rs-experience{position:relative;background:#050506;color:#fff;isolation:isolate}
+.rs-scroll-track{height:560vh;position:relative}
+.rs-sticky-stage{height:100svh;min-height:620px;position:sticky;top:0;overflow:hidden;background:#050506;isolation:isolate}
+.rs-scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s;overflow:hidden}
+.rs-scene.is-active{opacity:1;visibility:visible}
+.rs-scene-image{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:center 48%;transform:scale(1.12);transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter 1s;filter:brightness(.56) saturate(.78)}
+.rs-scene.is-active .rs-scene-image{transform:scale(1.02)}
+.rs-scene-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.35) 56%,rgba(0,0,0,.18)),linear-gradient(0deg,rgba(0,0,0,.75),transparent 45%,rgba(0,0,0,.35))}
+.rs-scene-car .rs-scene-image{object-position:center 58%;filter:brightness(.7) saturate(.82)}
+.rs-scene-engine .rs-scene-image{filter:brightness(.22) blur(2px);transform:scale(1.22)}
+.rs-scene-engine.is-active .rs-scene-image{transform:scale(1.06)}
+.rs-engine-art{position:absolute;right:8%;top:17%;width:min(54vw,620px);opacity:0;transform:translateY(35px) scale(.9);transition:all 1s .15s}
+.rs-scene-engine.is-active .rs-engine-art{opacity:.9;transform:translateY(0) scale(1)}
+.rs-engine-art svg{width:100%;filter:drop-shadow(0 0 28px rgba(225,6,0,.2))}
+.rs-scene-step .rs-scene-image{object-position:center 54%;filter:brightness(.42) saturate(.8)}
+.rs-step-glow{position:absolute;left:20%;right:18%;top:68%;height:5px;background:linear-gradient(90deg,transparent,#ff2a22,#fff,#e10600,transparent);box-shadow:0 0 18px 5px rgba(225,6,0,.6);transform:scaleX(0);transform-origin:left;transition:transform 1.2s .2s}
+.rs-scene-step.is-active .rs-step-glow{transform:scaleX(1)}
+.rs-step-label{position:absolute;right:12%;bottom:23%;font:700 clamp(12px,1.5vw,18px) var(--body);letter-spacing:.35em;color:#fff;opacity:0;transform:translateY(15px);transition:all .7s .5s}
+.rs-scene-step.is-active .rs-step-label{opacity:.8;transform:none}
+.rs-scene-ambient .rs-scene-image{filter:brightness(.52) saturate(1.15);object-position:center}
+.rs-ambient-lines{position:absolute;inset:0;background:linear-gradient(90deg,transparent 20%,rgba(26,116,255,.22),transparent 78%);mix-blend-mode:screen;opacity:0;transition:opacity 1s}
+.rs-scene-ambient.is-active .rs-ambient-lines{opacity:1;animation:rsAmbient 5s ease-in-out infinite alternate}
+.rs-scene-stars .rs-scene-image{filter:brightness(.68) saturate(.9);object-position:center 38%}
+.rs-star-overlay{position:absolute;inset:0;background-image:radial-gradient(circle,#fff 1px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.85) 1px,transparent 2px);background-size:73px 67px,119px 103px;background-position:10px 12px,48px 34px;opacity:0;transition:opacity 1s}
+.rs-scene-stars.is-active .rs-star-overlay{opacity:.52;animation:rsStars 7s linear infinite}
+.rs-story-top{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:24px clamp(20px,5vw,76px);border-bottom:1px solid rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(0,0,0,.35),transparent)}
+.rs-story-top img{width:clamp(125px,13vw,180px);height:auto;object-fit:contain}
+.rs-story-top span{font:700 10px var(--body);letter-spacing:.25em;color:#ddd}
+.rs-story-top i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e10600;margin-right:9px;box-shadow:0 0 12px #e10600}
+.rs-story-counter{position:absolute;z-index:5;right:clamp(20px,5vw,76px);top:44%;font:500 14px var(--body);letter-spacing:.1em;color:#aaa}
+.rs-story-counter span{font:300 clamp(28px,4vw,48px) var(--display);color:#fff}
+.rs-story-counter b{padding:0 7px;color:#e10600}
+.rs-story-copy{position:absolute;z-index:5;left:clamp(22px,10vw,150px);bottom:17%;width:min(650px,70vw);transition:opacity .3s,transform .5s}
+.rs-story-kicker{font:800 11px var(--body);letter-spacing:.32em;color:#ff443d;margin-bottom:20px}
+.rs-story-copy h1{font:400 clamp(32px,5.3vw,72px)/1.08 var(--display);letter-spacing:-.04em;max-width:900px;margin:0 0 20px}
+.rs-story-copy h1 em{font-style:normal;color:#f0443d}
+.rs-story-copy p{max-width:490px;color:#d0d0d3;font-size:clamp(14px,1.4vw,18px);line-height:1.7;margin:0 0 26px}
+.rs-story-copy .actions{justify-content:flex-start}
+.rs-story-copy .btn{font-size:13px;padding:14px 20px}
+.rs-story-bottom{position:absolute;z-index:5;bottom:28px;left:clamp(22px,5vw,76px);right:clamp(22px,5vw,76px);display:flex;align-items:center;gap:16px;font:700 9px var(--body);letter-spacing:.22em;color:#aaa}
+.rs-scroll-line{width:clamp(55px,10vw,150px);height:1px;background:#e10600;position:relative;overflow:hidden}
+.rs-scroll-line:after{content:"";position:absolute;inset:0;background:#fff;transform:translateX(-100%);animation:rsLine 1.8s infinite}
+.rs-story-bottom span:last-child{margin-left:auto;color:#eee}
+.rs-story-progress{position:absolute;z-index:7;bottom:0;left:0;right:0;height:3px;background:rgba(255,255,255,.12)}
+.rs-story-progress span{display:block;width:0;height:100%;background:#e10600;box-shadow:0 0 12px #e10600}
+@keyframes rsLine{to{transform:translateX(100%)}}
+@keyframes rsAmbient{to{opacity:.55;transform:translateX(4%)}}
+@keyframes rsStars{to{background-position:83px 72px,168px 137px}}
+@media(max-width:760px){
+ .rs-scroll-track{height:480vh}
+ .rs-sticky-stage{min-height:560px}
+ .rs-story-top{padding:18px 18px}
+ .rs-story-top span{font-size:8px;letter-spacing:.12em}
+ .rs-story-copy{left:22px;right:22px;bottom:15%;width:auto}
+ .rs-story-copy h1{font-size:clamp(30px,9vw,48px)}
+ .rs-story-copy p{max-width:38ch;font-size:14px}
+ .rs-story-counter{right:20px;top:31%;font-size:11px}
+ .rs-engine-art{width:88vw;right:-8%;top:21%;opacity:.65}
+ .rs-step-glow{left:10%;right:10%;top:63%}
+ .rs-step-label{right:10%;bottom:27%;font-size:9px}
+ .rs-story-bottom{left:20px;right:20px;bottom:19px;font-size:8px;letter-spacing:.12em;gap:9px}
+ .rs-story-bottom span:last-child{max-width:40%;text-align:right}
+ .rs-story-copy .btn{padding:12px 14px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .rs-scene,.rs-scene-image,.rs-engine-art,.rs-step-glow,.rs-story-copy{transition:none!important}
+ .rs-scroll-line:after,.rs-ambient-lines,.rs-star-overlay{animation:none!important}
+ .rs-scroll-track{height:auto}
+ .rs-sticky-stage{position:relative;height:78svh}
+ .rs-scene-car{opacity:1;visibility:visible}
+ .rs-scene:not(.rs-scene-car){display:none}
+}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "AutomotiveBusiness", "name": "RS Sound", "slogan": "Our work is sound", "telephone": "+905332512245", "description": "Antalya Muratpaşa’da araç multimedya, ambiyans aydınlatma, yıldız tavan, ses sistemi, geri görüş kamerası, elektrikli bagaj, body kit, karbon kaplama ve G Class dönüşümü.", "address": {"@type": "PostalAddress", "streetAddress": "Torbalı Apartmanı, Yeşilova, Aspendos Blv. No:204 D:A", "addressLocality": "Muratpaşa", "addressRegion": "Antalya", "postalCode": "07200", "addressCountry": "TR"}, "sameAs": ["https://www.instagram.com/rs.sound7"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Araç hizmetleri", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Antalya multimedya ve teyp"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Antalya ambiyans aydınlatma"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Antalya yıldız tavan"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Antalya araç ses sistemi"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Antalya geri görüş kamerası montajı"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Antalya elektrikli bagaj"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "G Class dönüşümü"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Body kit ve karbon kaplama"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Araç takip cihazı"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Direksiyon değişimi"}}]}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Antalya’da multimedya ve teyp değişimi için ne yapmam gerekir?", "acceptedAnswer": {"@type": "Answer", "text": "Aracınızın marka, model ve yılını yazmanız yeterli. Uygun multimedya sistemini birlikte belirler, montaj için randevu veririz."}}, {"@type": "Question", "name": "Ambiyans aydınlatma ve yıldız tavan birlikte yapılabilir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, iki uygulama birlikte planlanabilir. Renk ve uygulanacak bölgeleri aracınıza göre belirleriz."}}, {"@type": "Question", "name": "Elektrikli bagaj ücretleri ne kadar?", "acceptedAnswer": {"@type": "Answer", "text": "Ücret aracın marka ve modeline, kullanılan sisteme ve montaj kapsamına göre değişir. Aracınızın modelini yazın, size net bilgi verelim."}}, {"@type": "Question", "name": "Geri görüş kamerası için yeni multimedya şart mı?", "acceptedAnswer": {"@type": "Answer", "text": "Kameranın görüntüsü bir ekranda gösterilmelidir. Aracınızdaki ekranın uyumuna göre mevcut ekranı ya da yeni bir multimedya sistemini birlikte değerlendiririz."}}, {"@type": "Question", "name": "RS Sound Antalya’nın neresinde?", "acceptedAnswer": {"@type": "Answer", "text": "Atölyemiz Yeşilova mahallesinde, Aspendos Bulvarı No:204 D:A, Muratpaşa/Antalya adresindedir."}}]}]}</script>
 <link rel="canonical" href="https://rssoundantalya.com.tr/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -357,17 +431,53 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
     <p id="snone" hidden>Sonuç bulunamadı. Aradığınız işi yazmak için bize WhatsApp’tan ulaşabilirsiniz.</p>
   </div></div>
 </div>
-<header class="show" id="top">
-  <div class="frame"><img src="/slider1.png" alt="RS Sound Antalya atölyesinde dönüşümü yapılmış siyah Mercedes G Class" fetchpriority="high" decoding="async"></div>
-  <div class="copy">
-    <h1>Aracınızın sesini, ışığını ve çizgisini değiştiriyoruz.</h1>
-    <p class="lead">Antalya multimedya, ambiyans aydınlatma, araç ses sistemi, yıldız tavan ve G Class dönüşümü işleri Muratpaşa’daki atölyemizde.</p>
-    <div class="actions">
-      <a class="btn main" href="https://wa.me/905332512245?text=Kendi%20arac%C4%B1m%20i%C3%A7in%20fiyat%20ve%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp’tan yazın</a>
-      <a class="btn ghost" href="#hizmetler">Hizmetleri gör</a>
+<section class="rs-experience" id="top" aria-label="RS Sound araç deneyimi">
+  <div class="rs-scroll-track" id="rs-scroll-track">
+    <div class="rs-sticky-stage">
+      <div class="rs-scene rs-scene-car is-active" data-scene="0" aria-hidden="false">
+        <img class="rs-scene-image" src="/slider1.png" alt="RS Sound atölyesinde siyah Mercedes G Class" fetchpriority="high" decoding="async">
+        <div class="rs-scene-shade"></div>
+        <div class="rs-car-light"></div>
+      </div>
+      <div class="rs-scene rs-scene-engine" data-scene="1" aria-hidden="true">
+        <img class="rs-scene-image" src="/assets/rs-image-07.jpg" alt="" loading="lazy" decoding="async">
+        <div class="rs-scene-shade"></div>
+        <div class="rs-engine-art" aria-hidden="true">
+          <svg viewBox="0 0 620 360" role="presentation"><defs><linearGradient id="eng" x1="0" x2="1"><stop stop-color="#e10600"/><stop offset="1" stop-color="#ff7770"/></linearGradient></defs><path d="M95 115h70l28-35h165l32 35h82v130H95z" fill="#101114" stroke="url(#eng)" stroke-width="5"/><path d="M185 115v-38h180v38M225 80V48h95v32M165 160h290M165 205h290" fill="none" stroke="#e7e7e7" stroke-width="5" opacity=".8"/><circle cx="210" cy="180" r="30" fill="#191a1d" stroke="#e10600" stroke-width="6"/><circle cx="375" cy="180" r="30" fill="#191a1d" stroke="#e10600" stroke-width="6"/><path d="M210 150v60M180 180h60M375 150v60M345 180h60" stroke="#fff" opacity=".7" stroke-width="3"/><path d="M80 265h460" stroke="#e10600" stroke-width="3" stroke-dasharray="8 12"/></svg>
+        </div>
+      </div>
+      <div class="rs-scene rs-scene-step" data-scene="2" aria-hidden="true">
+        <img class="rs-scene-image" src="/assets/rs-image-07.jpg" alt="RS Sound G Class dönüşüm uygulaması" loading="lazy" decoding="async">
+        <div class="rs-scene-shade"></div>
+        <div class="rs-step-glow" aria-hidden="true"></div>
+        <div class="rs-step-label" aria-hidden="true">ELECTRIC SIDE STEP</div>
+      </div>
+      <div class="rs-scene rs-scene-ambient" data-scene="3" aria-hidden="true">
+        <img class="rs-scene-image" src="/assets/rs-image-02.jpg" alt="Araç içi ambiyans aydınlatma uygulaması" loading="lazy" decoding="async">
+        <div class="rs-scene-shade"></div>
+        <div class="rs-ambient-lines" aria-hidden="true"></div>
+      </div>
+      <div class="rs-scene rs-scene-stars" data-scene="4" aria-hidden="true">
+        <img class="rs-scene-image" src="/assets/rs-image-03.jpg" alt="Yıldız tavan uygulaması" loading="lazy" decoding="async">
+        <div class="rs-scene-shade"></div>
+        <div class="rs-star-overlay" aria-hidden="true"></div>
+      </div>
+      <div class="rs-story-top"><img src="/assets/rs-image-14.png" alt="RS Sound" width="180" height="43"><span><i></i> ANTALYA · AUTOMOTIVE CUSTOM</span></div>
+      <div class="rs-story-counter"><span id="rs-current">01</span><b>/</b>05</div>
+      <div class="rs-story-copy">
+        <div class="rs-story-kicker" id="rs-kicker">THE RS EXPERIENCE · 01</div>
+        <h1 id="rs-story-title">Sıradan bir sürüş değil.<br><em>Size özel bir deneyim.</em></h1>
+        <p id="rs-story-text">G Class dönüşümünden araç içi detaylara kadar, aracınızı baştan sona yeniden yorumlayın.</p>
+        <div class="actions" id="rs-story-actions">
+          <a class="btn main" href="https://wa.me/905332512245?text=Kendi%20arac%C4%B1m%20i%C3%A7in%20fiyat%20ve%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Projenizi konuşalım</a>
+          <a class="btn ghost" href="#hizmetler">Tüm hizmetler</a>
+        </div>
+      </div>
+      <div class="rs-story-bottom"><span>SCROLL TO EXPLORE</span><span class="rs-scroll-line"></span><span id="rs-scene-name">G CLASS TRANSFORMATION</span></div>
+      <div class="rs-story-progress"><span id="rs-story-progress"></span></div>
     </div>
   </div>
-</header>
+</section>
 
 <main>
   <section class="about" id="hakkimizda">
@@ -704,6 +814,49 @@ ids.forEach(function(id){var sec=document.getElementById(id);if(sec)io.observe(s
 (()=>{const track=document.getElementById('blog-track');if(!track)return;const step=()=>{const card=track.querySelector('article');return card?card.getBoundingClientRect().width+18:300};document.getElementById('blog-prev')?.addEventListener('click',()=>track.scrollBy({left:-step(),behavior:'smooth'}));document.getElementById('blog-next')?.addEventListener('click',()=>track.scrollBy({left:step(),behavior:'smooth'}));})();
 </script>
 
-<script>(()=>{const t=document.getElementById('blog-track');if(!t)return;const step=()=>{const c=t.querySelector('article');return c?c.getBoundingClientRect().width+18:300};document.getElementById('blog-prev')?.addEventListener('click',()=>t.scrollBy({left:-step(),behavior:'smooth'}));document.getElementById('blog-next')?.addEventListener('click',()=>t.scrollBy({left:step(),behavior:'smooth'}));})();</script></body>
+<script>(()=>{const t=document.getElementById('blog-track');if(!t)return;const step=()=>{const c=t.querySelector('article');return c?c.getBoundingClientRect().width+18:300};document.getElementById('blog-prev')?.addEventListener('click',()=>t.scrollBy({left:-step(),behavior:'smooth'}));document.getElementById('blog-next')?.addEventListener('click',()=>t.scrollBy({left:step(),behavior:'smooth'}));})();</script><script>
+(function(){
+ const track=document.getElementById('rs-scroll-track');
+ if(!track)return;
+ const scenes=[...track.querySelectorAll('.rs-scene')];
+ const title=document.getElementById('rs-story-title');
+ const kicker=document.getElementById('rs-kicker');
+ const copy=document.getElementById('rs-story-text');
+ const counter=document.getElementById('rs-current');
+ const name=document.getElementById('rs-scene-name');
+ const progress=document.getElementById('rs-story-progress');
+ const actions=document.getElementById('rs-story-actions');
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const chapters=[
+  {k:'THE RS EXPERIENCE · 01',t:'Sıradan bir sürüş değil.<br><em>Size özel bir deneyim.</em>',p:'G Class dönüşümünden araç içi detaylara kadar, aracınızı baştan sona yeniden yorumlayın.',n:'G CLASS TRANSFORMATION'},
+  {k:'ENGINEERING · 02',t:'Güç, detaylarda<br><em>yeniden tanımlanır.</em>',p:'Araç elektroniği ve donanım çözümlerini aracınıza uygun şekilde planlayalım.',n:'AUTOMOTIVE ENGINEERING'},
+  {k:'COMFORT · 03',t:'İniş-biniş artık<br><em>başka bir seviye.</em>',p:'Elektrikli yan basamak uygulamalarıyla konforu ve kullanım kolaylığını bir araya getirin.',n:'ELECTRIC SIDE STEP'},
+  {k:'ATMOSPHERE · 04',t:'Kabin sizin tarzınızda<br><em>ışıkla şekillensin.</em>',p:'Araç içi ambiyans aydınlatmada renkleri, ışık çizgilerini ve atmosferi seçin.',n:'AMBIENT LIGHTING'},
+  {k:'SIGNATURE · 05',t:'Gece gökyüzü<br><em>artık tavanınızda.</em>',p:'Yıldız tavan uygulaması ve kişiselleştirilmiş iç mekân detaylarıyla yolculuğunuzu özel kılın.',n:'STARLIGHT HEADLINER'}
+ ];
+ let current=-1,raf=0;
+ function render(){
+  raf=0;
+  const rect=track.getBoundingClientRect();
+  const total=track.offsetHeight-innerHeight;
+  const passed=Math.max(0,Math.min(total,-rect.top));
+  const ratio=total>0?passed/total:0;
+  const idx=Math.min(4,Math.floor(ratio*5));
+  const local=(ratio*5)-idx;
+  if(idx!==current){
+   current=idx;
+   scenes.forEach((s,i)=>{s.classList.toggle('is-active',i===idx);s.setAttribute('aria-hidden',i===idx?'false':'true')});
+   const ch=chapters[idx];
+   title.innerHTML=ch.t;kicker.textContent=ch.k;copy.textContent=ch.p;counter.textContent='0'+(idx+1);name.textContent=ch.n;
+   actions.style.opacity=idx===4?'1':'1';
+  }
+  const active=scenes[idx].querySelector('.rs-scene-image');
+  if(active&&!reduce){const scale=1.02+local*.1;active.style.transform='scale('+scale+') translateY('+(local*-2)+'%)'}
+  progress.style.width=(ratio*100)+'%';
+ }
+ function onScroll(){if(!raf)raf=requestAnimationFrame(render)}
+ if(!reduce){addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);render()}
+})();
+</script></body>
 </html>
 
