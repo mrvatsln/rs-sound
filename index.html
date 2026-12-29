@@ -317,6 +317,14 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .rs-scene.is-active .rs-scene-image{transform:scale(1.02)}
 .rs-scene-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.35) 56%,rgba(0,0,0,.18)),linear-gradient(0deg,rgba(0,0,0,.75),transparent 45%,rgba(0,0,0,.35))}
 .rs-scene-car .rs-scene-image{object-position:center 58%;filter:brightness(.7) saturate(.82)}
+.rs-gclass-canvas{position:absolute;inset:0;z-index:2;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s;pointer-events:none}
+.rs-scene-car.has-3d .rs-gclass-canvas{opacity:1}
+.rs-scene-car.has-3d .rs-scene-image{opacity:.12}
+.rs-3d-credit{position:absolute;z-index:4;right:clamp(18px,4vw,58px);bottom:72px;color:rgba(255,255,255,.48);font:500 9px/1.4 var(--body);letter-spacing:.05em;opacity:0;transition:opacity .5s}
+.rs-scene-car.has-3d .rs-3d-credit{opacity:1}
+@media(max-width:760px){.rs-gclass-canvas{opacity:0}.rs-scene-car.has-3d .rs-gclass-canvas{opacity:.9}.rs-3d-credit{bottom:55px;font-size:8px;right:16px}}
+@media(prefers-reduced-motion:reduce){.rs-gclass-canvas,.rs-3d-credit{transition:none!important}}
+
 .rs-scene-engine .rs-scene-image{filter:brightness(.22) blur(2px);transform:scale(1.22)}
 .rs-scene-engine.is-active .rs-scene-image{transform:scale(1.06)}
 .rs-engine-art{position:absolute;right:8%;top:17%;width:min(54vw,620px);opacity:0;transform:translateY(35px) scale(.9);transition:all 1s .15s}
@@ -436,6 +444,8 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
     <div class="rs-sticky-stage">
       <div class="rs-scene rs-scene-car is-active" data-scene="0" aria-hidden="false">
         <img class="rs-scene-image" src="/slider1.png" alt="RS Sound atölyesinde siyah Mercedes G Class" fetchpriority="high" decoding="async">
+        <canvas class="rs-gclass-canvas" id="rs-gclass-canvas" aria-label="Döndürülebilen üç boyutlu Mercedes G-Class modeli"></canvas>
+        <div class="rs-3d-credit" id="rs-3d-credit">3D model: Lexyc16 · Sketchfab · CC BY 4.0</div>
         <div class="rs-scene-shade"></div>
         <div class="rs-car-light"></div>
       </div>
@@ -857,6 +867,107 @@ ids.forEach(function(id){var sec=document.getElementById(id);if(sec)io.observe(s
  function onScroll(){if(!raf)raf=requestAnimationFrame(render)}
  if(!reduce){addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);render()}
 })();
-</script></body>
+</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+(() => {
+  const canvas = document.getElementById("rs-gclass-canvas");
+  const sceneEl = canvas?.closest(".rs-scene-car");
+  const track = document.getElementById("rs-scroll-track");
+  if (!canvas || !sceneEl || !track) return;
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.01, 100);
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+  renderer.setSize(canvas.clientWidth || innerWidth, canvas.clientHeight || innerHeight, false);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x1a1a22, 2.1));
+  const key = new THREE.DirectionalLight(0xffffff, 3.2);
+  key.position.set(4, 6, 5); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xff2525, 2.1);
+  rim.position.set(-5, 2, -4); scene.add(rim);
+  const fill = new THREE.PointLight(0x9bbcff, 1.2, 12);
+  fill.position.set(0, 2, 4); scene.add(fill);
+
+  const pivot = new THREE.Group();
+  scene.add(pivot);
+  let model = null, radius = 4.8, progress = 0, raf = 0, ready = false;
+  camera.position.set(4.2, 2.1, 5.1);
+  camera.lookAt(0, 0, 0);
+
+  function resize() {
+    const w = Math.max(1, canvas.clientWidth), h = Math.max(1, canvas.clientHeight);
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(canvas);
+  addEventListener("resize", resize, { passive: true });
+
+  function scrollProgress() {
+    const rect = track.getBoundingClientRect();
+    const total = Math.max(1, track.offsetHeight - innerHeight);
+    progress = Math.max(0, Math.min(1, -rect.top / total * 5));
+  }
+  addEventListener("scroll", scrollProgress, { passive: true });
+  addEventListener("resize", scrollProgress);
+  scrollProgress();
+
+  const loader = new GLTFLoader();
+  loader.load("/assets/mercedes_benz_g-class_w263.glb", gltf => {
+    model = gltf.scene;
+    const box = new THREE.Box3().setFromObject(model);
+    const center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3());
+    const maxDim = Math.max(size.x, size.y, size.z);
+    model.position.sub(center);
+    model.scale.setScalar(3.35 / maxDim);
+    pivot.add(model);
+    const scaledRadius = new THREE.Box3().setFromObject(model).getBoundingSphere(new THREE.Sphere()).radius;
+    radius = Math.max(4.1, scaledRadius * 2.9);
+    sceneEl.classList.add("has-3d");
+    ready = true;
+    resize();
+  }, undefined, err => {
+    console.warn("RS Sound 3D model yüklenemedi. Görsel yedek olarak gösteriliyor.", err);
+  });
+
+  function draw() {
+    raf = 0;
+    if (ready && model) {
+      const p = reduced ? 0.12 : progress;
+      const orbit = -0.85 + Math.min(1, p * 4.7) * 1.9;
+      const zoom = radius * (1.12 - Math.min(1, p * 4.7) * 0.2);
+      camera.position.set(Math.sin(orbit) * zoom, 1.25 + Math.sin(p * Math.PI) * .22, Math.cos(orbit) * zoom);
+      camera.lookAt(0, 0.02, 0);
+      pivot.rotation.y = reduced ? -0.18 : p * 0.2;
+      renderer.render(scene, camera);
+    }
+  }
+  function requestDraw() {
+    if (!raf) raf = requestAnimationFrame(draw);
+  }
+  addEventListener("scroll", requestDraw, { passive: true });
+  addEventListener("resize", requestDraw, { passive: true });
+  const observer = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) requestDraw();
+  }, { threshold: 0.01 });
+  observer.observe(sceneEl);
+  resize();
+  requestDraw();
+})();
+</script>
+
+</body>
 </html>
 
