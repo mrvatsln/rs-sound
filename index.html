@@ -812,7 +812,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
   function scrollProgress() {
     const rect = track.getBoundingClientRect();
     const total = Math.max(1, track.offsetHeight - innerHeight);
-    progress = Math.max(0, Math.min(1, -rect.top / total * 5));
+    progress = Math.max(0, Math.min(1, -rect.top / total));
   }
   addEventListener("scroll", scrollProgress, { passive: true });
   addEventListener("resize", scrollProgress);
@@ -841,11 +841,11 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     raf = 0;
     if (ready && model) {
       const p = reduced ? 0.12 : progress;
-      const orbit = -0.85 + Math.min(1, p * 4.7) * 1.9;
-      const zoom = radius * (1.12 - Math.min(1, p * 4.7) * 0.2);
-      camera.position.set(Math.sin(orbit) * zoom, 1.25 + Math.sin(p * Math.PI) * .22, Math.cos(orbit) * zoom);
-      camera.lookAt(0, 0.02, 0);
-      pivot.rotation.y = reduced ? -0.18 : p * 0.2;
+      const orbit = -0.72 + p * 1.35;
+      const zoom = radius * (1.02 - p * 0.12);
+      camera.position.set(Math.sin(orbit) * zoom, 0.82 + Math.sin(p * Math.PI) * .18, Math.cos(orbit) * zoom);
+      camera.lookAt(0, 0.05, 0);
+      pivot.rotation.y = reduced ? -0.12 : p * 0.12;
       renderer.render(scene, camera);
     }
   }
