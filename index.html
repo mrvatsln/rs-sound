@@ -306,47 +306,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .blog-read{margin-top:auto;color:var(--red-hi);font-size:.88rem;font-weight:700;text-decoration:none}
 @media(max-width:760px){.blog-head{align-items:flex-start}.posts.blog-track article{flex-basis:min(82vw,320px);min-width:0}}
 
-.blog-card .pic{display:block;aspect-ratio:16/9;background-color:#202124;background-image:var(--p);background-size:cover;background-repeat:no-repeat;background-position:center}.posts.blog-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 18px;margin:2rem 0 3rem;scrollbar-width:thin}.posts.blog-track article{flex:0 0 calc((100% - 72px)/5);min-width:230px;scroll-snap-align:start;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel);gap:12px}.blog-card h3{font-size:1.05rem;line-height:1.35}.blog-card h3 a{color:var(--text);text-decoration:none}.blog-card p{font-size:.9rem;line-height:1.6;color:var(--muted)}.blog-read{margin-top:auto;color:var(--red-hi);font-size:.88rem;font-weight:700;text-decoration:none}@media(max-width:760px){.posts.blog-track article{flex-basis:min(82vw,320px);min-width:0}}\n
-/* RS Sound single-model 3D hero */
-.rs-experience{position:relative;background:#17191d;color:#fff;isolation:isolate}
-.rs-scroll-track{height:190vh;position:relative}
-.rs-sticky-stage{height:100svh;min-height:600px;position:sticky;top:0;overflow:hidden;background:radial-gradient(ellipse at 62% 48%,#555b64 0%,#30343b 38%,#17191d 78%);isolation:isolate}
-.rs-scene{position:absolute;inset:0;overflow:hidden}
-.rs-scene-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;filter:brightness(.8) saturate(.95);opacity:.24}
-.rs-gclass-canvas{position:absolute;inset:0;z-index:2;width:100%;height:100%;display:block;opacity:0;pointer-events:none;transition:opacity .5s}
-.rs-scene-car.has-3d .rs-gclass-canvas{opacity:1}
-.rs-scene-car.has-3d .rs-scene-image{opacity:0}
-.rs-story-copy{position:absolute;z-index:5;left:clamp(22px,7vw,104px);bottom:17%;width:min(560px,45vw);text-shadow:0 2px 16px rgba(0,0,0,.75)}
-.rs-story-kicker{font:800 11px var(--body);letter-spacing:.3em;color:#ff5a52;margin-bottom:18px}
-.rs-story-copy h1{font:400 clamp(34px,5vw,68px)/1.06 var(--display);letter-spacing:-.04em;margin:0 0 18px}
-.rs-story-copy h1 em{font-style:normal;color:#ff4a43}
-.rs-story-copy p{max-width:430px;color:#fff;font-size:clamp(14px,1.35vw,17px);line-height:1.65;margin:0 0 24px}
-.rs-story-copy .actions{justify-content:flex-start;gap:12px;flex-wrap:wrap}
-.rs-story-copy .btn{font-size:13px;padding:14px 20px}
-.rs-story-bottom{position:absolute;z-index:5;bottom:27px;left:clamp(22px,5vw,76px);right:clamp(22px,5vw,76px);display:flex;align-items:center;gap:16px;font:700 9px var(--body);letter-spacing:.2em;color:#fff;text-shadow:0 1px 8px #000}
-.rs-scroll-line{width:clamp(55px,10vw,150px);height:1px;background:#e10600;position:relative;overflow:hidden}
-.rs-scroll-line:after{content:"";position:absolute;inset:0;background:#fff;transform:translateX(-100%);animation:rsLine 1.8s infinite}
-.rs-story-bottom span:last-child{margin-left:auto}
-.rs-story-progress{position:absolute;z-index:7;bottom:0;left:0;right:0;height:3px;background:rgba(255,255,255,.18)}
-.rs-story-progress span{display:block;width:0;height:100%;background:#e10600;box-shadow:0 0 12px #e10600}
-@keyframes rsLine{to{transform:translateX(100%)}}
-@media(max-width:760px){
- .rs-scroll-track{height:155vh}
- .rs-sticky-stage{min-height:560px}
- .rs-story-top{padding:17px 18px}
- .rs-story-top span{font-size:8px;letter-spacing:.1em}
- .rs-story-copy{left:20px;right:20px;bottom:13%;width:auto}
- .rs-story-copy h1{font-size:clamp(32px,9vw,48px)}
- .rs-story-copy p{font-size:14px;max-width:34ch}
- .rs-story-copy .btn{padding:12px 14px;font-size:12px}
- .rs-story-bottom{left:20px;right:20px;bottom:18px;font-size:8px;letter-spacing:.1em;gap:9px}
-}
-@media(prefers-reduced-motion:reduce){
- .rs-scroll-line:after{animation:none}
- .rs-scroll-track{height:auto}
- .rs-sticky-stage{position:relative;height:78svh}
-}
-</style>
+.blog-card .pic{display:block;aspect-ratio:16/9;background-color:#202124;background-image:var(--p);background-size:cover;background-repeat:no-repeat;background-position:center}.posts.blog-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 18px;margin:2rem 0 3rem;scrollbar-width:thin}.posts.blog-track article{flex:0 0 calc((100% - 72px)/5);min-width:230px;scroll-snap-align:start;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel);gap:12px}.blog-card h3{font-size:1.05rem;line-height:1.35}.blog-card h3 a{color:var(--text);text-decoration:none}.blog-card p{font-size:.9rem;line-height:1.6;color:var(--muted)}.blog-read{margin-top:auto;color:var(--red-hi);font-size:.88rem;font-weight:700;text-decoration:none}@media(max-width:760px){.posts.blog-track article{flex-basis:min(82vw,320px);min-width:0}}\n</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "AutomotiveBusiness", "name": "RS Sound", "slogan": "Our work is sound", "telephone": "+905332512245", "description": "Antalya Muratpaşa’da araç multimedya, ambiyans aydınlatma, yıldız tavan, ses sistemi, geri görüş kamerası, elektrikli bagaj, body kit, karbon kaplama ve G Class dönüşümü.", "address": {"@type": "PostalAddress", "streetAddress": "Torbalı Apartmanı, Yeşilova, Aspendos Blv. No:204 D:A", "addressLocality": "Muratpaşa", "addressRegion": "Antalya", "postalCode": "07200", "addressCountry": "TR"}, "sameAs": ["https://www.instagram.com/rs.sound7"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Araç hizmetleri", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Antalya multimedya ve teyp"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Antalya ambiyans aydınlatma"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Antalya yıldız tavan"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Antalya araç ses sistemi"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Antalya geri görüş kamerası montajı"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Antalya elektrikli bagaj"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "G Class dönüşümü"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Body kit ve karbon kaplama"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Araç takip cihazı"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Direksiyon değişimi"}}]}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Antalya’da multimedya ve teyp değişimi için ne yapmam gerekir?", "acceptedAnswer": {"@type": "Answer", "text": "Aracınızın marka, model ve yılını yazmanız yeterli. Uygun multimedya sistemini birlikte belirler, montaj için randevu veririz."}}, {"@type": "Question", "name": "Ambiyans aydınlatma ve yıldız tavan birlikte yapılabilir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, iki uygulama birlikte planlanabilir. Renk ve uygulanacak bölgeleri aracınıza göre belirleriz."}}, {"@type": "Question", "name": "Elektrikli bagaj ücretleri ne kadar?", "acceptedAnswer": {"@type": "Answer", "text": "Ücret aracın marka ve modeline, kullanılan sisteme ve montaj kapsamına göre değişir. Aracınızın modelini yazın, size net bilgi verelim."}}, {"@type": "Question", "name": "Geri görüş kamerası için yeni multimedya şart mı?", "acceptedAnswer": {"@type": "Answer", "text": "Kameranın görüntüsü bir ekranda gösterilmelidir. Aracınızdaki ekranın uyumuna göre mevcut ekranı ya da yeni bir multimedya sistemini birlikte değerlendiririz."}}, {"@type": "Question", "name": "RS Sound Antalya’nın neresinde?", "acceptedAnswer": {"@type": "Answer", "text": "Atölyemiz Yeşilova mahallesinde, Aspendos Bulvarı No:204 D:A, Muratpaşa/Antalya adresindedir."}}]}]}</script>
 <link rel="canonical" href="https://rssoundantalya.com.tr/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -397,27 +357,17 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
     <p id="snone" hidden>Sonuç bulunamadı. Aradığınız işi yazmak için bize WhatsApp’tan ulaşabilirsiniz.</p>
   </div></div>
 </div>
-<section class="rs-experience" id="top" aria-label="RS Sound 3D G-Class deneyimi">
-  <div class="rs-scroll-track" id="rs-scroll-track">
-    <div class="rs-sticky-stage">
-      <div class="rs-scene rs-scene-car is-active" data-scene="0">
-        <img class="rs-scene-image" src="/slider1.png" alt="RS Sound G-Class araç dönüşüm uygulaması" fetchpriority="high" decoding="async">
-        <canvas class="rs-gclass-canvas" id="rs-gclass-canvas" aria-label="Üç boyutlu Mercedes G-Class modeli"></canvas>
-      </div>
-      <div class="rs-story-copy">
-        <div class="rs-story-kicker">RS SOUND · G-CLASS EXPERIENCE</div>
-        <h1>Aracınızın sınırlarını<br><em>yeniden keşfedin.</em></h1>
-        <p>G-Class dönüşümü, araç elektroniği ve kişiye özel donanım çözümleri RS Sound’da.</p>
-        <div class="actions">
-          <a class="btn main" href="https://wa.me/905332512245?text=Kendi%20arac%C4%B1m%20i%C3%A7in%20fiyat%20ve%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp’tan bilgi alın</a>
-          <a class="btn ghost" href="#hizmetler">Hizmetleri keşfet</a>
-        </div>
-      </div>
-      <div class="rs-story-bottom"><span>SCROLL TO ROTATE</span><span class="rs-scroll-line"></span><span>3D G-CLASS MODEL</span></div>
-      <div class="rs-story-progress"><span id="rs-story-progress"></span></div>
+<header class="show" id="top">
+  <div class="frame"><img src="/slider1.png" alt="RS Sound Antalya atölyesinde dönüşümü yapılmış siyah Mercedes G Class" fetchpriority="high" decoding="async"></div>
+  <div class="copy">
+    <h1>Aracınızın sesini, ışığını ve çizgisini değiştiriyoruz.</h1>
+    <p class="lead">Antalya multimedya, ambiyans aydınlatma, araç ses sistemi, yıldız tavan ve G Class dönüşümü işleri Muratpaşa’daki atölyemizde.</p>
+    <div class="actions">
+      <a class="btn main" href="https://wa.me/905332512245?text=Kendi%20arac%C4%B1m%20i%C3%A7in%20fiyat%20ve%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp’tan yazın</a>
+      <a class="btn ghost" href="#hizmetler">Hizmetleri gör</a>
     </div>
   </div>
-</section>
+</header>
 
 <main>
   <section class="about" id="hakkimizda">
@@ -754,107 +704,6 @@ ids.forEach(function(id){var sec=document.getElementById(id);if(sec)io.observe(s
 (()=>{const track=document.getElementById('blog-track');if(!track)return;const step=()=>{const card=track.querySelector('article');return card?card.getBoundingClientRect().width+18:300};document.getElementById('blog-prev')?.addEventListener('click',()=>track.scrollBy({left:-step(),behavior:'smooth'}));document.getElementById('blog-next')?.addEventListener('click',()=>track.scrollBy({left:step(),behavior:'smooth'}));})();
 </script>
 
-<script>(()=>{const t=document.getElementById('blog-track');if(!t)return;const step=()=>{const c=t.querySelector('article');return c?c.getBoundingClientRect().width+18:300};document.getElementById('blog-prev')?.addEventListener('click',()=>t.scrollBy({left:-step(),behavior:'smooth'}));document.getElementById('blog-next')?.addEventListener('click',()=>t.scrollBy({left:step(),behavior:'smooth'}));})();</script>
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}
-</script>
-<script type="module">
-import * as THREE from "three";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-
-(() => {
-  const canvas = document.getElementById("rs-gclass-canvas");
-  const sceneEl = canvas?.closest(".rs-scene-car");
-  const track = document.getElementById("rs-scroll-track");
-  if (!canvas || !sceneEl || !track) return;
-
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(31, 1, 0.01, 100);
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
-  renderer.setSize(canvas.clientWidth || innerWidth, canvas.clientHeight || innerHeight, false);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.65;
-
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x555b66, 3.2));
-  const key = new THREE.DirectionalLight(0xffffff, 5.0);
-  key.position.set(4, 6, 5); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xff4540, 2.8);
-  rim.position.set(-5, 2, -4); scene.add(rim);
-  const fill = new THREE.PointLight(0xffffff, 2.2, 18);
-  fill.position.set(0, 2, 4); scene.add(fill);
-
-  const pivot = new THREE.Group();
-  scene.add(pivot);
-  let model = null, radius = 4.8, progress = 0, raf = 0, ready = false;
-  camera.position.set(4.2, 2.1, 5.1);
-  camera.lookAt(0, 0, 0);
-
-  function resize() {
-    const w = Math.max(1, canvas.clientWidth), h = Math.max(1, canvas.clientHeight);
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-  }
-  new ResizeObserver(resize).observe(canvas);
-  addEventListener("resize", resize, { passive: true });
-
-  function scrollProgress() {
-    const rect = track.getBoundingClientRect();
-    const total = Math.max(1, track.offsetHeight - innerHeight);
-    progress = Math.max(0, Math.min(1, -rect.top / total));
-  }
-  addEventListener("scroll", scrollProgress, { passive: true });
-  addEventListener("resize", scrollProgress);
-  scrollProgress();
-
-  const loader = new GLTFLoader();
-  loader.load("/assets/mercedes_benz_g-class_w263.glb.glb", gltf => {
-    model = gltf.scene;
-    const box = new THREE.Box3().setFromObject(model);
-    const center = box.getCenter(new THREE.Vector3());
-    const size = box.getSize(new THREE.Vector3());
-    const maxDim = Math.max(size.x, size.y, size.z);
-    model.position.sub(center);
-    model.scale.setScalar(3.35 / maxDim);
-    pivot.add(model);
-    const scaledRadius = new THREE.Box3().setFromObject(model).getBoundingSphere(new THREE.Sphere()).radius;
-    radius = Math.max(3.7, scaledRadius * 2.35);
-    sceneEl.classList.add("has-3d");
-    ready = true;
-    resize();
-  }, undefined, err => {
-    console.warn("RS Sound 3D model yüklenemedi. Görsel yedek olarak gösteriliyor.", err);
-  });
-
-  function draw() {
-    raf = 0;
-    if (ready && model) {
-      const p = reduced ? 0.12 : progress;
-      const orbit = -0.72 + p * 1.35;
-      const zoom = radius * (1.02 - p * 0.12);
-      camera.position.set(Math.sin(orbit) * zoom, 0.82 + Math.sin(p * Math.PI) * .18, Math.cos(orbit) * zoom);
-      camera.lookAt(0, 0.05, 0);
-      pivot.rotation.y = reduced ? -0.12 : p * 0.12;
-      renderer.render(scene, camera);
-    }
-  }
-  function requestDraw() {
-    if (!raf) raf = requestAnimationFrame(draw);
-  }
-  addEventListener("scroll", requestDraw, { passive: true });
-  addEventListener("resize", requestDraw, { passive: true });
-  const observer = new IntersectionObserver(entries => {
-    if (entries[0].isIntersecting) requestDraw();
-  }, { threshold: 0.01 });
-  observer.observe(sceneEl);
-  resize();
-  requestDraw();
-})();
-</script>
-
-</body>
+<script>(()=>{const t=document.getElementById('blog-track');if(!t)return;const step=()=>{const c=t.querySelector('article');return c?c.getBoundingClientRect().width+18:300};document.getElementById('blog-prev')?.addEventListener('click',()=>t.scrollBy({left:-step(),behavior:'smooth'}));document.getElementById('blog-next')?.addEventListener('click',()=>t.scrollBy({left:step(),behavior:'smooth'}));})();</script></body>
 </html>
 
