@@ -924,7 +924,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
   scrollProgress();
 
   const loader = new GLTFLoader();
-  loader.load("/assets/mercedes_benz_g-class_w263.glb", gltf => {
+  loader.load("/assets/mercedes_benz_g-class_w263.glb.glb", gltf => {
     model = gltf.scene;
     const box = new THREE.Box3().setFromObject(model);
     const center = box.getCenter(new THREE.Vector3());
